@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Signup - Smart Food Waste</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to bottom right, #0f6d3b, #0b4d28);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .signup-box {
+            width: 450px;
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0px 6px 18px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 25px;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: #0f6d3b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0b4d28;
+        }
+
+        .error-msg {
+            margin-top: 15px;
+            color: red;
+            font-weight: bold;
+        }
+
+        .success-msg {
+            margin-top: 15px;
+            color: green;
+            font-weight: bold;
+        }
+
+        .login-link {
+            margin-top: 18px;
+            font-size: 14px;
+        }
+
+        .login-link a {
+            color: #0f6d3b;
+            font-weight: bold;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="signup-box">
+
+    <h2>Create Account</h2>
+
+    <p class="error-msg" th:if="${error}" th:text="${error}"></p>
+    <p class="success-msg" th:if="${success}" th:text="${success}"></p>
+
+    <form th:action="@{/signup}" method="post">
+
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Create Account</button>
+    </form>
+
+    <div class="login-link">
+        Already have an account?
+        <a href="/login">Login Here</a>
+    </div>
+
+</div>
+
+</body>
+</html>
